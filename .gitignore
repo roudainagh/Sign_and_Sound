@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Databases & uploads
+*.db
+*.sqlite3
+temp_uploads/
+uploads/
+
+# Legacy duplicate model dir (canonical: sound/sound/models/)
+/models/
+
+# Model weights (trop volumineux pour git — 330MB)
+sound/sound/models/**/*.pth
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+*.egg
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Misc
+nul
+*.log

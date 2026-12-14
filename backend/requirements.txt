@@ -1,0 +1,28 @@
+# HearAI Sound Backend - Requirements
+
+# Local SOUND package (AI and audio processing)
+-e ../sound
+
+# NumPy and SciPy (compatible versions)
+numpy>=1.26.4,<2.0.0
+scipy>=1.15.0,<2.0.0
+
+# Framework FastAPI
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+websockets==12.0
+
+# Base de données
+sqlalchemy==2.0.23
+
+# Validation de données
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Utilitaires
+python-dotenv==1.0.0
+
+# Tests
+pytest==7.4.3
+httpx==0.25.2

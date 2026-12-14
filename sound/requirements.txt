@@ -1,0 +1,12 @@
+# HearAI Sound - AI and Audio Processing Package Requirements
+
+# Deep Learning Framework
+torch==2.1.0
+torchvision==0.16.0
+transformers==4.35.2
+
+# Audio Processing
+librosa==0.10.1
+soundfile==0.12.1
+numpy==1.26.4
+scipy>=1.15.0,<2.0.0
