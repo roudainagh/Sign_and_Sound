@@ -1,0 +1,12 @@
+fiftyone
+opencv-python
+mediapipe==0.10.18
+numpy
+pandas
+matplotlib
+seaborn
+tqdm
+mlflow
+scikit-learn
+torch
+dvc
