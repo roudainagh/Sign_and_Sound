@@ -1,11 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Upload, 
-  Mic, 
-  Bell, 
-  History, 
-  Settings,
+import {
+  Upload,
+  Mic,
+  Bell,
+  History,
   Volume2
 } from 'lucide-react';
 
@@ -13,12 +11,10 @@ const Layout = ({ children }) => {
   const location = useLocation();
 
   const navItems = [
-    { path: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { path: '/upload', label: 'Analyse Audio', icon: Upload },
     { path: '/live', label: 'Écoute en Direct', icon: Mic },
+    { path: '/upload', label: 'Analyse Audio', icon: Upload },
     { path: '/alerts', label: 'Alertes', icon: Bell },
     { path: '/history', label: 'Historique', icon: History },
-    { path: '/settings', label: 'Paramètres', icon: Settings },
   ];
 
   return (
