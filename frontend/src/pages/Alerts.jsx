@@ -175,7 +175,7 @@ const Alerts = () => {
                         <div className="flex items-center space-x-4 text-sm text-gray-500">
                           <span className="flex items-center space-x-1">
                             <span className="font-medium">Événement:</span>
-                            <span className="font-semibold text-gray-700">{alert.event}</span>
+                            <span className="font-semibold text-gray-700">{alert.event_label || alert.event}</span>
                           </span>
                           <span className="flex items-center space-x-1">
                             <span className="font-medium">Confiance:</span>

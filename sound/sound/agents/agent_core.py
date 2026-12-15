@@ -36,7 +36,11 @@ class SoundAgentCore:
 
         requests, suppressed = [], []
         for safety_event, result in temporal.items():
-            if not result["alert_candidate"]:
+            # Alerte immédiate : la classe prédite dépasse le seuil de
+            # l'événement et le cooldown est écoulé. Le moteur temporel
+            # conserve l'historique pour les statistiques, mais ne
+            # conditionne plus le déclenchement.
+            if not (result["positive"] and not result["cooldown_active"]):
                 continue
             allowed, reason = is_notification_allowed(
                 safety_event, preferences or DEFAULT_PREFERENCES
@@ -50,7 +54,8 @@ class SoundAgentCore:
                 "source": "sound_agent",
                 "session_id": session_id,
                 "event": safety_event,
-                "confidence": round(result["mean_confidence"], 4),
+                "event_label": cfg["display_name"],
+                "confidence": round(float(prediction["confidence"]), 4),
                 "priority": cfg["priority"],
                 "title": cfg["title"],
                 "message": cfg["message"],
@@ -62,10 +67,10 @@ class SoundAgentCore:
             self.temporal.commit_alert(session_id, safety_event, timestamp_sec)
 
         if requests:
-            decision, reason = "REQUEST_ALERT", "temporal_rule_and_preferences_passed"
+            decision, reason = "REQUEST_ALERT", "positive_detection_and_preferences_passed"
         else:
             decision = "NO_ALERT"
-            reason = "notification_suppressed" if suppressed else "temporal_rule_not_satisfied"
+            reason = "notification_suppressed" if suppressed else "no_positive_detection"
         return {
             "agent": "sound_agent",
             "decision": decision,

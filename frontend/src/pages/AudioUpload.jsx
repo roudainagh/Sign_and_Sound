@@ -252,7 +252,7 @@ const AudioUpload = () => {
                       <td className="text-gray-500">
                         {window.start_sec.toFixed(1)}s - {window.end_sec.toFixed(1)}s
                       </td>
-                      <td className="font-medium text-gray-900">{window.predicted_class}</td>
+                      <td className="font-medium text-gray-900">{window.predicted_label || window.predicted_class}</td>
                       <td>
                         <div className="flex items-center space-x-2">
                           <div className="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">

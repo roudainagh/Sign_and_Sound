@@ -18,6 +18,7 @@ from .audio.config import (
     TEMPORAL_WINDOW_SIZE,
     TEMPORAL_MIN_POSITIVE,
     COOLDOWN_SECONDS,
+    display_label,
 )
 from .agents.agent_core import SoundAgentCore
 from .agents.preferences import normalize_preferences, is_notification_allowed
@@ -41,4 +42,5 @@ __all__ = [
     "TEMPORAL_WINDOW_SIZE",
     "TEMPORAL_MIN_POSITIVE",
     "COOLDOWN_SECONDS",
+    "display_label",
 ]

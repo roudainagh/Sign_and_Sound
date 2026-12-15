@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import librosa
 
-from .config import SAMPLE_RATE, WINDOW_SECONDS, HOP_SECONDS
+from .config import SAMPLE_RATE, WINDOW_SECONDS, HOP_SECONDS, display_label
 from ..agents.agent_core import SoundAgentCore
 
 
@@ -73,6 +73,7 @@ class AudioFilePipeline:
                 "start_sec": start_sec,
                 "end_sec": start_sec + self.window_samples / self.sample_rate,
                 "predicted_class": prediction["predicted_class"],
+                "predicted_label": display_label(prediction["predicted_class"]),
                 "confidence": prediction["confidence"],
                 "top_predictions": prediction.get("top_predictions", []),
                 "decision": agent_result["decision"],

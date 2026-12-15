@@ -10,6 +10,7 @@ from typing import Optional, Dict, Any
 import numpy as np
 
 from ..agents.agent_core import SoundAgentCore
+from .config import display_label
 
 
 class StreamingProcessor:
@@ -43,6 +44,7 @@ class StreamingProcessor:
         if audio.ndim != 1 or audio.size == 0 or not np.isfinite(audio).all():
             return {
                 "predicted_class": None,
+                "predicted_label": None,
                 "confidence": 0.0,
                 "decision": "NO_ALERT",
                 "reason": "invalid_audio_window",
@@ -61,6 +63,7 @@ class StreamingProcessor:
 
         return {
             "predicted_class": prediction["predicted_class"],
+            "predicted_label": display_label(prediction["predicted_class"]),
             "confidence": prediction["confidence"],
             "top_predictions": prediction.get("top_predictions", []),
             "decision": agent_result["decision"],

@@ -20,7 +20,7 @@ const LivePredictions = ({ predictions }) => {
               className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
             >
               <div>
-                <p className="font-medium text-gray-900">{pred.predicted_class}</p>
+                <p className="font-medium text-gray-900">{pred.predicted_label || pred.predicted_class}</p>
                 <p className="text-xs text-gray-500">
                   {pred.start_sec?.toFixed(1)}s - {pred.end_sec?.toFixed(1)}s
                 </p>

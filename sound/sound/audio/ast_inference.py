@@ -87,6 +87,15 @@ class ASTInference:
             audio = np.pad(audio, (0, target - audio.size))
         else:
             audio = audio[:target]
+        # Normalisation : le micro envoie un signal ~30 dB plus faible qu'un
+        # fichier audio. Sans gain, le log-mel est hors distribution et le
+        # modèle "hallucine" des classes sur le bruit de fond.
+        rms = float(np.sqrt(np.mean(audio.astype(np.float64) ** 2)))
+        if rms > 1e-5:
+            peak = float(np.max(np.abs(audio)))
+            gain = min(0.1 / rms, 0.95 / peak if peak > 0 else 1.0, 30.0)
+            if gain > 1.0:
+                audio = (audio * np.float32(gain)).astype(np.float32)
         return np.ascontiguousarray(audio, dtype=np.float32)
 
     def predict_waveform(self, waveform: np.ndarray, sample_rate: int = SAMPLE_RATE,

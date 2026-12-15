@@ -21,7 +21,10 @@ router = APIRouter()
 # Streaming parameters (must match sound.audio.config)
 TARGET_SAMPLE_RATE = 16000
 WINDOW_SECONDS = 5.0
-HOP_SECONDS = 1.0
+# Hop 5s = fenêtres contigües non chevauchantes (comme l'upload).
+# Hop 2s produisait ~2,5 inférences par chunk de 5s -> ~5x de surcharge CPU
+# et seule ~20% de la timeline était analysée.
+HOP_SECONDS = 5.0
 WINDOW_SAMPLES = int(WINDOW_SECONDS * TARGET_SAMPLE_RATE)
 HOP_SAMPLES = int(HOP_SECONDS * TARGET_SAMPLE_RATE)
 # Keep the buffer bounded: one window plus one hop plus a safety margin
@@ -72,7 +75,7 @@ async def websocket_audio_stream(
             }
 
         audio_buffer: list[float] = []
-        current_timestamp = 0.0
+        total_samples_received = 0
         listening = True
 
         while listening:
@@ -108,9 +111,14 @@ async def websocket_audio_stream(
                 continue
             audio_float32 = audio_pcm16.astype(np.float32) / 32768.0
             audio_buffer.extend(audio_float32.tolist())
+            total_samples_received += audio_pcm16.size
 
-            # Process all complete 5s windows, sliding by 1s hop
+            # Process all complete 5s windows, sliding by hop
             while len(audio_buffer) >= WINDOW_SAMPLES:
+                # Position réelle de la fenêtre dans le flux :
+                # le buffer contient la fin des échantillons reçus.
+                # Correct même quand le buffer est tronqué (perte audio).
+                window_start = (total_samples_received - len(audio_buffer)) / TARGET_SAMPLE_RATE
                 window = np.asarray(audio_buffer[:WINDOW_SAMPLES], dtype=np.float32)
                 audio_buffer = audio_buffer[HOP_SAMPLES:]
 
@@ -118,8 +126,8 @@ async def websocket_audio_stream(
                 if len(audio_buffer) > MAX_BUFFER_SAMPLES:
                     audio_buffer = audio_buffer[-MAX_BUFFER_SAMPLES:]
 
-                window_start = current_timestamp
-                current_timestamp += HOP_SECONDS
+                # Niveau audio RMS pour diagnostic (0 = silence)
+                rms = float(np.sqrt(np.mean(window.astype(np.float64) ** 2)))
 
                 # Run inference off the event loop (CPU-heavy)
                 try:
@@ -139,13 +147,21 @@ async def websocket_audio_stream(
                     })
                     continue
 
+                logger.info(
+                    f"window @{window_start:.1f}s rms={rms:.4f} "
+                    f"-> {window_result.get('predicted_class')} "
+                    f"{window_result.get('confidence', 0):.2f}"
+                )
+
                 await websocket.send_json({
                     "type": "analysis_result",
                     "session_id": session_id,
                     "start_sec": window_start,
                     "end_sec": window_start + WINDOW_SECONDS,
                     "predicted_class": window_result.get("predicted_class"),
+                    "predicted_label": window_result.get("predicted_label"),
                     "confidence": window_result.get("confidence", 0.0),
+                    "level": round(rms, 4),
                     "top_predictions": window_result.get("top_predictions", []),
                     "decision": window_result.get("decision"),
                     "reason": window_result.get("reason"),
@@ -177,6 +193,8 @@ async def websocket_audio_stream(
 
     except WebSocketDisconnect:
         logger.info(f"WebSocket disconnected: {connection_id}")
+    except WebSocketDisconnected:
+        logger.info(f"WebSocket disconnected (starlette): {connection_id}")
     except Exception as e:
         logger.error(f"WebSocket error: {e}", exc_info=True)
         try:

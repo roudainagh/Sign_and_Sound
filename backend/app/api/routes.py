@@ -24,7 +24,7 @@ from ..schemas import (
     PriorityLevel,
 )
 from ..services import SoundService
-from sound import SAFETY_EVENTS, DEFAULT_PREFERENCES
+from sound import SAFETY_EVENTS, DEFAULT_PREFERENCES, display_label
 
 logger = logging.getLogger(__name__)
 
@@ -224,6 +224,7 @@ async def upload_audio(
                     "start_sec": w["start_sec"],
                     "end_sec": w["end_sec"],
                     "predicted_class": w["predicted_class"],
+                    "predicted_label": w.get("predicted_label"),
                     "confidence": w["confidence"],
                     "top_predictions": w.get("top_predictions", []),
                     "decision": w["decision"],
@@ -274,6 +275,7 @@ async def get_alerts(
         AlertResponse(
             id=alert.id,
             event=alert.event,
+            event_label=SAFETY_EVENTS.get(alert.event, {}).get("display_name"),
             priority=PriorityLevel(alert.priority),
             confidence=alert.confidence,
             title=alert.title,
@@ -306,6 +308,7 @@ async def get_alert(alert_id: str, db: Session = Depends(get_db)):
     return AlertResponse(
         id=alert.id,
         event=alert.event,
+        event_label=SAFETY_EVENTS.get(alert.event, {}).get("display_name"),
         priority=PriorityLevel(alert.priority),
         confidence=alert.confidence,
         title=alert.title,
@@ -370,7 +373,10 @@ async def get_history(
             "filename": h.filename,
             "duration_seconds": h.duration_seconds,
             "num_windows": h.num_windows,
-            "detected_events": json.loads(h.detected_events) if h.detected_events else [],
+            "detected_events": [
+                display_label(e)
+                for e in (json.loads(h.detected_events) if h.detected_events else [])
+            ],
             "alerts_count": h.alerts_count,
             "created_at": h.created_at.isoformat(),
         }
@@ -400,7 +406,10 @@ async def get_history_entry(history_id: str, db: Session = Depends(get_db)):
         "filename": history.filename,
         "duration_seconds": history.duration_seconds,
         "num_windows": history.num_windows,
-        "detected_events": json.loads(history.detected_events) if history.detected_events else [],
+        "detected_events": [
+            display_label(e)
+            for e in (json.loads(history.detected_events) if history.detected_events else [])
+        ],
         "alerts_count": history.alerts_count,
         "created_at": history.created_at.isoformat(),
     }

@@ -1,10 +1,10 @@
-# HearAI Sound
+# Sign & Sound
 
 Application d'assistance auditive basée sur l'IA pour la détection d'événements sonores importants.
 
 ## Vue d'ensemble
 
-HearAI Sound est un système intelligent qui aide les personnes ayant des difficultés auditives à identifier les sons importants de leur environnement. Le système utilise un modèle Deep Learning (AST - Audio Spectrogram Transformer) entraîné sur le dataset ESC-50 pour détecter des événements sonores spécifiques.
+Sign & Sound est un système intelligent qui aide les personnes ayant des difficultés auditives à identifier les sons importants de leur environnement. Le système utilise un modèle Deep Learning (AST - Audio Spectrogram Transformer) entraîné sur le dataset ESC-50 pour détecter des événements sonores spécifiques.
 
 ### Événements surveillés
 

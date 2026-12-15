@@ -28,6 +28,7 @@ class AlertResponse(BaseModel):
     """Schéma de réponse pour une alerte."""
     id: str = Field(..., description="Identifiant unique de l'alerte")
     event: str = Field(..., description="Nom de l'événement")
+    event_label: Optional[str] = Field(None, description="Nom français de l'événement")
     priority: PriorityLevel = Field(..., description="Niveau de priorité")
     confidence: float = Field(..., ge=0.0, le=1.0, description="Confiance de la détection")
     title: str = Field(..., description="Titre de l'alerte")

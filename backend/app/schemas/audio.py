@@ -18,6 +18,7 @@ class WindowPrediction(BaseModel):
     start_sec: float = Field(..., ge=0.0, description="Temps de début en secondes")
     end_sec: float = Field(..., ge=0.0, description="Temps de fin en secondes")
     predicted_class: str = Field(..., description="Classe prédite principale")
+    predicted_label: Optional[str] = Field(None, description="Nom français de la classe")
     confidence: float = Field(..., ge=0.0, le=1.0, description="Confiance de la prédiction")
     top_predictions: List[TopPrediction] = Field(default_factory=list, description="Top-k prédictions")
     decision: str = Field(..., description="Décision du Sound Agent")
