@@ -10,7 +10,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Query, Depends
 from starlette.websockets import WebSocketDisconnect as WebSocketDisconnected
 from sqlalchemy.orm import Session
 
-from ..database import get_db, Alert
+from ..database import get_db, Alert, UserPreferences
 from ..services import SoundService
 from ..websocket_manager import manager
 
@@ -56,6 +56,20 @@ async def websocket_audio_stream(
         })
 
         sound_service = SoundService.get_instance()
+
+        # Charger les préférences utilisateur persistées (mutations, priorité min)
+        prefs_row = db.query(UserPreferences).first()
+        live_preferences = None
+        if prefs_row is not None:
+            import json as _json
+            live_preferences = {
+                "enabled": prefs_row.enabled,
+                "minimum_priority": prefs_row.minimum_priority,
+                "muted_events": (
+                    _json.loads(prefs_row.muted_events)
+                    if prefs_row.muted_events else []
+                ),
+            }
 
         audio_buffer: list[float] = []
         current_timestamp = 0.0
@@ -115,7 +129,7 @@ async def websocket_audio_stream(
                         session_id,
                         window_start,
                         TARGET_SAMPLE_RATE,
-                        None,
+                        live_preferences,
                     )
                 except Exception as e:
                     logger.error(f"Error processing audio window: {e}")

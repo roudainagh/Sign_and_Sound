@@ -50,7 +50,7 @@ def test_get_events(client):
     assert response.status_code == 200
     data = response.json()
     assert "events" in data
-    assert len(data["events"]) == 4  # 4 événements configurés
+    assert len(data["events"]) == 50  # 50 classes ESC-50 configurées
 
 
 def test_get_preferences(client):

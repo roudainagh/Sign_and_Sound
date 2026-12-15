@@ -8,12 +8,17 @@ HearAI Sound est un système intelligent qui aide les personnes ayant des diffic
 
 ### Événements surveillés
 
+Les **50 classes ESC-50** sont classées et configurables. Par défaut, **5 événements** déclenchent des alertes :
+
 | Événement | Priorité | Seuil |
 |-----------|----------|-------|
 | Glass breaking | HIGH | 0.65 |
-| Siren | HIGH | 0.65 |
+| Crackling fire | HIGH | 0.60 |
+| Clock alarm | MEDIUM | 0.70 |
 | Baby crying | MEDIUM | 0.70 |
-| Door knocking | LOW | 0.75 |
+| Coughing | LOW | 0.70 |
+
+Les 45 autres classes restent détectées (visibles dans les prédictions) mais **mutées par défaut** — réactivables dans la page Paramètres.
 
 ## Architecture
 
@@ -186,7 +191,7 @@ Le tableau de bord affiche :
 
 ### Écoute en Direct
 
-La fonctionnalité d'écoute en direct permet d'analyser l'audio du microphone en temps réel. Note : cette fonctionnalité nécessite une implémentation WebSocket complète côté backend pour une analyse en temps réel.
+La page "Écoute en Direct" (`/live`) capture le microphone via **AudioWorklet**, convertit le flux en PCM16 @ 16 kHz et le transmet au backend par WebSocket (`/ws/audio`). Le backend découpe des fenêtres glissantes de 5 s (pas de 1 s), exécute l'inférence AST hors de la boucle événementielle (`asyncio.to_thread`) et renvoie les prédictions et alertes en temps réel.
 
 ### Alertes
 
@@ -241,6 +246,11 @@ pytest tests/ -v
 
 Les tests frontend nécessitent une configuration supplémentaire avec Jest et React Testing Library.
 
+## Documentation
+
+- `RAPPORT_PROJET.md` — rapport technique complet (architecture, Sound Agent, API, tests, limites)
+- `COLAB_INSTRUCTIONS.md` — exécution sur Google Colab
+
 ## Google Colab
 
 Pour utiliser ce projet dans Google Colab, voir le fichier `COLAB_INSTRUCTIONS.md`.
@@ -260,8 +270,8 @@ Le modèle a été entraîné et testé sur GPU Tesla T4 dans Google Colab.
 
 ## Limitations
 
-- La fonctionnalité d'écoute en temps réel nécessite une implémentation WebSocket complète
-- Le modèle AST nécessite une mémoire GPU significative (~329 MB)
+- Le modèle AST nécessite une mémoire significative (~329 MB) et une inférence CPU lente (~1-3 s par fenêtre)
+- Classification mono-label : une seule classe par fenêtre de 5 s
 - Les sessions Google Colab sont temporaires
 
 ## Licence

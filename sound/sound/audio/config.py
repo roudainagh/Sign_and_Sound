@@ -142,13 +142,272 @@ SAFETY_EVENTS = {
         "title": "Rain detected",
         "message": "Rain was detected.",
     },
+    "crackling_fire": {
+        "display_name": "Crackling fire",
+        "priority": "HIGH",
+        "threshold": 0.60,
+        "title": "Fire detected",
+        "message": "A crackling fire was detected — possible fire hazard.",
+    },
+    "airplane": {
+        "display_name": "Airplane",
+        "priority": "MEDIUM",
+        "threshold": 0.60,
+        "title": "Airplane detected",
+        "message": "An airplane was detected.",
+    },
+    "clock_alarm": {
+        "display_name": "Clock alarm",
+        "priority": "MEDIUM",
+        "threshold": 0.70,
+        "title": "Alarm detected",
+        "message": "An alarm clock was detected.",
+    },
+    "coughing": {
+        "display_name": "Coughing",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Coughing detected",
+        "message": "Coughing was detected.",
+    },
+    "sneezing": {
+        "display_name": "Sneezing",
+        "priority": "MEDIUM",
+        "threshold": 0.70,
+        "title": "Sneezing detected",
+        "message": "Sneezing was detected.",
+    },
+    "cat": {
+        "display_name": "Cat",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Cat detected",
+        "message": "A cat was detected.",
+    },
+    "cow": {
+        "display_name": "Cow",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Cow detected",
+        "message": "A cow was detected.",
+    },
+    "pig": {
+        "display_name": "Pig",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Pig detected",
+        "message": "A pig was detected.",
+    },
+    "sheep": {
+        "display_name": "Sheep",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Sheep detected",
+        "message": "Sheep were detected.",
+    },
+    "hen": {
+        "display_name": "Hen",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Hen detected",
+        "message": "A hen was detected.",
+    },
+    "rooster": {
+        "display_name": "Rooster",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Rooster detected",
+        "message": "A rooster was detected.",
+    },
+    "frog": {
+        "display_name": "Frog",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Frog detected",
+        "message": "A frog was detected.",
+    },
+    "crow": {
+        "display_name": "Crow",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Crow detected",
+        "message": "A crow was detected.",
+    },
+    "chirping_birds": {
+        "display_name": "Chirping birds",
+        "priority": "LOW",
+        "threshold": 0.60,
+        "title": "Birds detected",
+        "message": "Chirping birds were detected.",
+    },
+    "crickets": {
+        "display_name": "Crickets",
+        "priority": "LOW",
+        "threshold": 0.60,
+        "title": "Crickets detected",
+        "message": "Crickets were detected.",
+    },
+    "insects": {
+        "display_name": "Insects",
+        "priority": "LOW",
+        "threshold": 0.60,
+        "title": "Insects detected",
+        "message": "Insects were detected.",
+    },
+    "sea_waves": {
+        "display_name": "Sea waves",
+        "priority": "LOW",
+        "threshold": 0.60,
+        "title": "Sea waves detected",
+        "message": "Sea waves were detected.",
+    },
+    "wind": {
+        "display_name": "Wind",
+        "priority": "LOW",
+        "threshold": 0.60,
+        "title": "Wind detected",
+        "message": "Wind was detected.",
+    },
+    "church_bells": {
+        "display_name": "Church bells",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Church bells detected",
+        "message": "Church bells were detected.",
+    },
+    "clapping": {
+        "display_name": "Clapping",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Clapping detected",
+        "message": "Clapping was detected.",
+    },
+    "laughing": {
+        "display_name": "Laughing",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Laughing detected",
+        "message": "Laughing was detected.",
+    },
+    "breathing": {
+        "display_name": "Breathing",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Breathing detected",
+        "message": "Breathing was detected.",
+    },
+    "snoring": {
+        "display_name": "Snoring",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Snoring detected",
+        "message": "Snoring was detected.",
+    },
+    "brushing_teeth": {
+        "display_name": "Brushing teeth",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Brushing teeth detected",
+        "message": "Brushing teeth was detected.",
+    },
+    "drinking_sipping": {
+        "display_name": "Drinking/sipping",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Drinking detected",
+        "message": "Drinking or sipping was detected.",
+    },
+    "pouring_water": {
+        "display_name": "Pouring water",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Pouring water detected",
+        "message": "Pouring water was detected.",
+    },
+    "can_opening": {
+        "display_name": "Can opening",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Can opening detected",
+        "message": "A can being opened was detected.",
+    },
+    "hand_saw": {
+        "display_name": "Hand saw",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Hand saw detected",
+        "message": "A hand saw was detected.",
+    },
+    "keyboard_typing": {
+        "display_name": "Keyboard typing",
+        "priority": "LOW",
+        "threshold": 0.70,
+        "title": "Keyboard typing detected",
+        "message": "Keyboard typing was detected.",
+    },
+    "mouse_click": {
+        "display_name": "Mouse click",
+        "priority": "LOW",
+        "threshold": 0.75,
+        "title": "Mouse click detected",
+        "message": "A mouse click was detected.",
+    },
+    "clock_tick": {
+        "display_name": "Clock tick",
+        "priority": "LOW",
+        "threshold": 0.75,
+        "title": "Clock tick detected",
+        "message": "A clock ticking was detected.",
+    },
+}
+
+# Classification des 50 classes ESC-50 par catégorie.
+# Utilisée pour le regroupement UI et l'analyse des prédictions.
+SOUND_CATEGORIES = {
+    "danger": [
+        "glass_breaking", "siren", "fireworks", "thunderstorm",
+        "car_horn", "train", "chainsaw", "crackling_fire",
+    ],
+    "human": [
+        "crying_baby", "coughing", "sneezing", "laughing",
+        "clapping", "breathing", "snoring", "brushing_teeth",
+        "drinking_sipping", "keyboard_typing", "mouse_click",
+    ],
+    "animal": [
+        "cat", "cow", "dog", "frog", "hen", "pig", "rooster",
+        "sheep", "chirping_birds", "crickets", "crow", "insects",
+    ],
+    "household": [
+        "door_wood_creaks", "door_wood_knock", "footsteps",
+        "vacuum_cleaner", "washing_machine", "toilet_flush",
+        "pouring_water", "water_drops", "can_opening", "hand_saw",
+        "clock_alarm", "clock_tick", "church_bells",
+    ],
+    "nature": [
+        "rain", "sea_waves", "wind", "crickets",
+    ],
+    "transport": [
+        "airplane", "engine", "helicopter", "train",
+    ],
 }
 
 PRIORITY_RANK = {"LOW": 1, "MEDIUM": 2, "HIGH": 3}
+
+# Événements qui déclenchent des alertes par défaut.
+# Les autres classes ESC-50 restent configurées mais mutées par défaut ;
+# l'utilisateur peut les réactiver dans les paramètres.
+ALERT_EVENTS = {
+    "glass_breaking",   # Critique -> HIGH
+    "crackling_fire",   # Critique -> HIGH
+    "clock_alarm",      # Élevée  -> MEDIUM
+    "crying_baby",      # Élevée  -> MEDIUM
+    "coughing",         # Moyenne -> LOW
+}
+
 DEFAULT_PREFERENCES = {
     "enabled": True,
     "minimum_priority": "LOW",
-    "muted_events": [],
+    "muted_events": sorted(set(SAFETY_EVENTS) - ALERT_EVENTS),
 }
 
 TEMPORAL_WINDOW_SIZE = 5

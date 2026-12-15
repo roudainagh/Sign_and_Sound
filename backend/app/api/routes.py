@@ -133,13 +133,24 @@ async def upload_audio(
     if len(content) == 0:
         raise HTTPException(status_code=400, detail="Fichier vide")
 
-    # Parser les préférences si fournies
+    # Parser les préférences si fournies, sinon charger celles de l'utilisateur
     prefs = None
     if preferences:
         try:
             prefs = json.loads(preferences)
         except json.JSONDecodeError:
             raise HTTPException(status_code=400, detail="Préférences JSON invalides")
+    else:
+        prefs_row = db.query(UserPreferences).first()
+        if prefs_row is not None:
+            prefs = {
+                "enabled": prefs_row.enabled,
+                "minimum_priority": prefs_row.minimum_priority,
+                "muted_events": (
+                    json.loads(prefs_row.muted_events)
+                    if prefs_row.muted_events else []
+                ),
+            }
 
     # Générer un session_id si non fourni
     if session_id is None:

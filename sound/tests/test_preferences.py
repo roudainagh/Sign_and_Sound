@@ -17,7 +17,7 @@ def test_muted_events_filtered_to_known():
 
 def test_minimum_priority_blocks_low():
     prefs = normalize_preferences({"minimum_priority": "HIGH"})
-    allowed, reason = is_notification_allowed("rain", prefs)  # LOW priority
+    allowed, reason = is_notification_allowed("coughing", prefs)  # LOW priority, non muté
     assert not allowed
     assert reason == "priority_below_user_minimum"
 
