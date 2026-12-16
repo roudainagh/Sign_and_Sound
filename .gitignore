@@ -12,6 +12,9 @@ venv/
 
 # MLflow
 mlruns/
+mlflow.db
+mlflow.db-*
+mlartifacts/
 
 # Testing
 .pytest_cache/
@@ -27,3 +30,10 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Speech-to-Text datasets and model weights
+ml/speechtotext/data/
+ml/speechtotext/models/asr_best/
+
+# Individual Speech-to-Text predictions (contains transcriptions)
+ml/speechtotext/models/results/predictions_test.csv

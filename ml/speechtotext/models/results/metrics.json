@@ -1,0 +1,368 @@
+{
+  "mode": "medium",
+  "device": "cpu",
+  "seed": 42,
+  "normalisation": "v2 (nombres, contractions, hésitations, ok/okay)",
+  "data": {
+    "train": 2000,
+    "validation": 300,
+    "test": 500
+  },
+  "config": {
+    "max_steps": 150,
+    "num_epochs": 3.0,
+    "train_batch_size": 8,
+    "grad_accum": 2,
+    "eval_steps": 50,
+    "warmup_steps": 15,
+    "early_stop_patience": 3,
+    "n_boot": 2000,
+    "eval_beams": 5
+  },
+  "experiments": {
+    "whisper-tiny.en-plain": {
+      "config": {
+        "model": "openai/whisper-tiny.en",
+        "tag": "plain"
+      },
+      "val_wer": 2.798053527980535,
+      "best_dir": "C:\\ranya\\CycleDSAI\\3emeDSAI\\Sign-Sound\\ml\\SpeechToText\\models\\whisper-tiny.en-plain-dailytalk\\best"
+    },
+    "whisper-tiny.en-aug": {
+      "config": {
+        "model": "openai/whisper-tiny.en",
+        "tag": "aug",
+        "augment": true,
+        "spec_augment": true
+      },
+      "val_wer": 3.2846715328467155,
+      "best_dir": "C:\\ranya\\CycleDSAI\\3emeDSAI\\Sign-Sound\\ml\\SpeechToText\\models\\whisper-tiny.en-aug-dailytalk\\best"
+    },
+    "whisper-base.en-aug": {
+      "config": {
+        "model": "openai/whisper-base.en",
+        "tag": "aug",
+        "augment": true,
+        "spec_augment": true
+      },
+      "val_wer": 1.70316301703163,
+      "best_dir": "C:\\ranya\\CycleDSAI\\3emeDSAI\\Sign-Sound\\ml\\SpeechToText\\models\\whisper-base.en-aug-dailytalk\\best"
+    }
+  },
+  "results": [
+    {
+      "modèle": "whisper-base.en-aug (fine-tuné, beam=5)",
+      "type": "fine-tuné",
+      "WER (%)": 3.14,
+      "IC95 WER": "[2.6 ; 3.7]",
+      "CER (%)": 1.57,
+      "WER strict (%)": 4.81,
+      "RTF": 1.093,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-base.en-aug (fine-tuné)",
+      "type": "fine-tuné",
+      "WER (%)": 3.41,
+      "IC95 WER": "[2.8 ; 4.1]",
+      "CER (%)": 1.62,
+      "WER strict (%)": 5.03,
+      "RTF": 0.426,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-tiny.en-plain (fine-tuné, beam=5)",
+      "type": "fine-tuné",
+      "WER (%)": 3.82,
+      "IC95 WER": "[3.1 ; 4.6]",
+      "CER (%)": 1.89,
+      "WER strict (%)": 5.28,
+      "RTF": 0.586,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-tiny.en-aug (fine-tuné, beam=5)",
+      "type": "fine-tuné",
+      "WER (%)": 4.01,
+      "IC95 WER": "[3.3 ; 4.8]",
+      "CER (%)": 1.85,
+      "WER strict (%)": 5.54,
+      "RTF": 0.574,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-tiny.en-plain (fine-tuné)",
+      "type": "fine-tuné",
+      "WER (%)": 4.33,
+      "IC95 WER": "[3.6 ; 5.2]",
+      "CER (%)": 2.14,
+      "WER strict (%)": 5.79,
+      "RTF": 0.219,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-tiny.en-aug (fine-tuné)",
+      "type": "fine-tuné",
+      "WER (%)": 4.4,
+      "IC95 WER": "[3.6 ; 5.2]",
+      "CER (%)": 2.1,
+      "WER strict (%)": 5.94,
+      "RTF": 0.208,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-base.en (zero-shot, beam=5)",
+      "type": "zero-shot",
+      "WER (%)": 4.89,
+      "IC95 WER": "[4.1 ; 5.7]",
+      "CER (%)": 2.67,
+      "WER strict (%)": 8.62,
+      "RTF": 1.153,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-base.en (zero-shot)",
+      "type": "zero-shot",
+      "WER (%)": 5.5,
+      "IC95 WER": "[4.6 ; 6.4]",
+      "CER (%)": 3.06,
+      "WER strict (%)": 9.22,
+      "RTF": 0.433,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-tiny.en (zero-shot, beam=5)",
+      "type": "zero-shot",
+      "WER (%)": 5.68,
+      "IC95 WER": "[4.8 ; 6.6]",
+      "CER (%)": 3.1,
+      "WER strict (%)": 9.51,
+      "RTF": 0.65,
+      "n_test": 500
+    },
+    {
+      "modèle": "whisper-tiny.en (zero-shot)",
+      "type": "zero-shot",
+      "WER (%)": 6.78,
+      "IC95 WER": "[5.7 ; 7.9]",
+      "CER (%)": 3.67,
+      "WER strict (%)": 10.8,
+      "RTF": 0.376,
+      "n_test": 500
+    },
+    {
+      "modèle": "wav2vec2-base-960h (zero-shot)",
+      "type": "zero-shot",
+      "WER (%)": 15.11,
+      "IC95 WER": "[13.7 ; 16.5]",
+      "CER (%)": 6.16,
+      "WER strict (%)": 16.94,
+      "RTF": 0.358,
+      "n_test": 500
+    }
+  ],
+  "paired_comparison": [
+    {
+      "fine-tuné": "whisper-tiny.en-plain (fine-tuné)",
+      "vs": "whisper-tiny.en (zero-shot)",
+      "écart WER (pts)": -2.45,
+      "IC95 écart": "[-3.35 ; -1.59]",
+      "P(fine-tuné meilleur)": 1.0,
+      "conclusion": "amélioration significative"
+    },
+    {
+      "fine-tuné": "whisper-tiny.en-plain (fine-tuné, beam=5)",
+      "vs": "whisper-tiny.en (zero-shot, beam=5)",
+      "écart WER (pts)": -1.86,
+      "IC95 écart": "[-2.66 ; -1.09]",
+      "P(fine-tuné meilleur)": 1.0,
+      "conclusion": "amélioration significative"
+    },
+    {
+      "fine-tuné": "whisper-tiny.en-aug (fine-tuné)",
+      "vs": "whisper-tiny.en (zero-shot)",
+      "écart WER (pts)": -2.39,
+      "IC95 écart": "[-3.26 ; -1.57]",
+      "P(fine-tuné meilleur)": 1.0,
+      "conclusion": "amélioration significative"
+    },
+    {
+      "fine-tuné": "whisper-tiny.en-aug (fine-tuné, beam=5)",
+      "vs": "whisper-tiny.en (zero-shot, beam=5)",
+      "écart WER (pts)": -1.66,
+      "IC95 écart": "[-2.38 ; -0.92]",
+      "P(fine-tuné meilleur)": 1.0,
+      "conclusion": "amélioration significative"
+    },
+    {
+      "fine-tuné": "whisper-base.en-aug (fine-tuné)",
+      "vs": "whisper-base.en (zero-shot)",
+      "écart WER (pts)": -2.09,
+      "IC95 écart": "[-2.82 ; -1.41]",
+      "P(fine-tuné meilleur)": 1.0,
+      "conclusion": "amélioration significative"
+    },
+    {
+      "fine-tuné": "whisper-base.en-aug (fine-tuné, beam=5)",
+      "vs": "whisper-base.en (zero-shot, beam=5)",
+      "écart WER (pts)": -1.75,
+      "IC95 écart": "[-2.49 ; -1.06]",
+      "P(fine-tuné meilleur)": 1.0,
+      "conclusion": "amélioration significative"
+    }
+  ],
+  "deployed_model": {
+    "run": "whisper-base.en-aug",
+    "label": "whisper-base.en-aug (fine-tuné, beam=5)",
+    "chosen_on": "validation WER"
+  },
+  "error_breakdown": {
+    "whisper-base.en-aug (fine-tuné, beam=5)": {
+      "Substitutions": 2.283,
+      "Suppressions": 0.427,
+      "Insertions": 0.427
+    },
+    "whisper-base.en-aug (fine-tuné)": {
+      "Substitutions": 2.496,
+      "Suppressions": 0.469,
+      "Insertions": 0.448
+    },
+    "whisper-tiny.en-plain (fine-tuné, beam=5)": {
+      "Substitutions": 2.859,
+      "Suppressions": 0.469,
+      "Insertions": 0.491
+    },
+    "whisper-tiny.en-aug (fine-tuné, beam=5)": {
+      "Substitutions": 2.88,
+      "Suppressions": 0.533,
+      "Insertions": 0.597
+    },
+    "whisper-tiny.en-plain (fine-tuné)": {
+      "Substitutions": 3.179,
+      "Suppressions": 0.619,
+      "Insertions": 0.533
+    },
+    "whisper-tiny.en-aug (fine-tuné)": {
+      "Substitutions": 3.136,
+      "Suppressions": 0.619,
+      "Insertions": 0.64
+    },
+    "whisper-base.en (zero-shot, beam=5)": {
+      "Substitutions": 3.499,
+      "Suppressions": 0.789,
+      "Insertions": 0.597
+    },
+    "whisper-base.en (zero-shot)": {
+      "Substitutions": 3.926,
+      "Suppressions": 0.875,
+      "Insertions": 0.704
+    },
+    "whisper-tiny.en (zero-shot, beam=5)": {
+      "Substitutions": 4.011,
+      "Suppressions": 0.832,
+      "Insertions": 0.832
+    },
+    "whisper-tiny.en (zero-shot)": {
+      "Substitutions": 4.758,
+      "Suppressions": 1.088,
+      "Insertions": 0.939
+    },
+    "wav2vec2-base-960h (zero-shot)": {
+      "Substitutions": 11.201,
+      "Suppressions": 2.283,
+      "Insertions": 1.622
+    }
+  },
+  "wer_by_duration": [
+    {
+      "durée": "<1s",
+      "n": 46,
+      "whisper-base.en-aug (fine-tuné, beam=5)": 4.425,
+      "whisper-base.en-aug (fine-tuné)": 4.425,
+      "whisper-tiny.en-plain (fine-tuné, beam=5)": 6.195,
+      "whisper-tiny.en-aug (fine-tuné, beam=5)": 6.195,
+      "whisper-tiny.en-plain (fine-tuné)": 7.08,
+      "whisper-tiny.en-aug (fine-tuné)": 6.195,
+      "whisper-base.en (zero-shot, beam=5)": 7.965,
+      "whisper-base.en (zero-shot)": 7.965,
+      "whisper-tiny.en (zero-shot, beam=5)": 7.08,
+      "whisper-tiny.en (zero-shot)": 7.08,
+      "wav2vec2-base-960h (zero-shot)": 37.168
+    },
+    {
+      "durée": "1-2s",
+      "n": 126,
+      "whisper-base.en-aug (fine-tuné, beam=5)": 3.231,
+      "whisper-base.en-aug (fine-tuné)": 3.818,
+      "whisper-tiny.en-plain (fine-tuné, beam=5)": 3.965,
+      "whisper-tiny.en-aug (fine-tuné, beam=5)": 3.377,
+      "whisper-tiny.en-plain (fine-tuné)": 4.699,
+      "whisper-tiny.en-aug (fine-tuné)": 3.965,
+      "whisper-base.en (zero-shot, beam=5)": 6.021,
+      "whisper-base.en (zero-shot)": 6.902,
+      "whisper-tiny.en (zero-shot, beam=5)": 6.461,
+      "whisper-tiny.en (zero-shot)": 7.783,
+      "wav2vec2-base-960h (zero-shot)": 18.062
+    },
+    {
+      "durée": "2-3s",
+      "n": 116,
+      "whisper-base.en-aug (fine-tuné, beam=5)": 2.524,
+      "whisper-base.en-aug (fine-tuné)": 2.839,
+      "whisper-tiny.en-plain (fine-tuné, beam=5)": 2.313,
+      "whisper-tiny.en-aug (fine-tuné, beam=5)": 3.155,
+      "whisper-tiny.en-plain (fine-tuné)": 3.155,
+      "whisper-tiny.en-aug (fine-tuné)": 3.575,
+      "whisper-base.en (zero-shot, beam=5)": 3.891,
+      "whisper-base.en (zero-shot)": 4.942,
+      "whisper-tiny.en (zero-shot, beam=5)": 5.258,
+      "whisper-tiny.en (zero-shot)": 7.676,
+      "wav2vec2-base-960h (zero-shot)": 14.511
+    },
+    {
+      "durée": "3-5s",
+      "n": 152,
+      "whisper-base.en-aug (fine-tuné, beam=5)": 3.444,
+      "whisper-base.en-aug (fine-tuné)": 3.889,
+      "whisper-tiny.en-plain (fine-tuné, beam=5)": 4.278,
+      "whisper-tiny.en-aug (fine-tuné, beam=5)": 4.278,
+      "whisper-tiny.en-plain (fine-tuné)": 4.778,
+      "whisper-tiny.en-aug (fine-tuné)": 4.722,
+      "whisper-base.en (zero-shot, beam=5)": 4.667,
+      "whisper-base.en (zero-shot)": 4.944,
+      "whisper-tiny.en (zero-shot, beam=5)": 5.389,
+      "whisper-tiny.en (zero-shot)": 6.111,
+      "wav2vec2-base-960h (zero-shot)": 14.278
+    },
+    {
+      "durée": "5-8s",
+      "n": 50,
+      "whisper-base.en-aug (fine-tuné, beam=5)": 2.945,
+      "whisper-base.en-aug (fine-tuné)": 2.945,
+      "whisper-tiny.en-plain (fine-tuné, beam=5)": 4.077,
+      "whisper-tiny.en-aug (fine-tuné, beam=5)": 4.077,
+      "whisper-tiny.en-plain (fine-tuné)": 3.851,
+      "whisper-tiny.en-aug (fine-tuné)": 4.304,
+      "whisper-base.en (zero-shot, beam=5)": 4.53,
+      "whisper-base.en (zero-shot)": 4.87,
+      "whisper-tiny.en (zero-shot, beam=5)": 4.87,
+      "whisper-tiny.en (zero-shot)": 5.663,
+      "wav2vec2-base-960h (zero-shot)": 11.665
+    },
+    {
+      "durée": ">8s",
+      "n": 10,
+      "whisper-base.en-aug (fine-tuné, beam=5)": 3.089,
+      "whisper-base.en-aug (fine-tuné)": 2.317,
+      "whisper-tiny.en-plain (fine-tuné, beam=5)": 3.861,
+      "whisper-tiny.en-aug (fine-tuné, beam=5)": 5.792,
+      "whisper-tiny.en-plain (fine-tuné)": 5.019,
+      "whisper-tiny.en-aug (fine-tuné)": 5.792,
+      "whisper-base.en (zero-shot, beam=5)": 6.95,
+      "whisper-base.en (zero-shot)": 8.88,
+      "whisper-tiny.en (zero-shot, beam=5)": 9.266,
+      "whisper-tiny.en (zero-shot)": 9.266,
+      "wav2vec2-base-960h (zero-shot)": 17.375
+    }
+  ]
+}
