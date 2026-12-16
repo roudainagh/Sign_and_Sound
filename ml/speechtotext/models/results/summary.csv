@@ -1,0 +1,12 @@
+﻿modèle,type,WER (%),IC95 WER,CER (%),WER strict (%),RTF,n_test
+"whisper-base.en-aug (fine-tuné, beam=5)",fine-tuné,3.14,[2.6 ; 3.7],1.57,4.81,1.093,500
+whisper-base.en-aug (fine-tuné),fine-tuné,3.41,[2.8 ; 4.1],1.62,5.03,0.426,500
+"whisper-tiny.en-plain (fine-tuné, beam=5)",fine-tuné,3.82,[3.1 ; 4.6],1.89,5.28,0.586,500
+"whisper-tiny.en-aug (fine-tuné, beam=5)",fine-tuné,4.01,[3.3 ; 4.8],1.85,5.54,0.574,500
+whisper-tiny.en-plain (fine-tuné),fine-tuné,4.33,[3.6 ; 5.2],2.14,5.79,0.219,500
+whisper-tiny.en-aug (fine-tuné),fine-tuné,4.4,[3.6 ; 5.2],2.1,5.94,0.208,500
+"whisper-base.en (zero-shot, beam=5)",zero-shot,4.89,[4.1 ; 5.7],2.67,8.62,1.153,500
+whisper-base.en (zero-shot),zero-shot,5.5,[4.6 ; 6.4],3.06,9.22,0.433,500
+"whisper-tiny.en (zero-shot, beam=5)",zero-shot,5.68,[4.8 ; 6.6],3.1,9.51,0.65,500
+whisper-tiny.en (zero-shot),zero-shot,6.78,[5.7 ; 7.9],3.67,10.8,0.376,500
+wav2vec2-base-960h (zero-shot),zero-shot,15.11,[13.7 ; 16.5],6.16,16.94,0.358,500
